@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pineapple — SMM Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #F5F0E8;
+    --sand: #E8DDD0;
+    --taupe: #C4B5A5;
+    --clay: #9E8878;
+    --earth: #7A6358;
+    --dark: #2C2420;
+    --accent: #A8956A;
+    --accent-light: #D4C4A0;
+    --text: #1C1410;
+    --muted: #4A3C34;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    padding: 60px 40px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--sand);
+    position: relative;
+    background: var(--warm-white);
+  }
+
+  .package-label {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--earth);
+    border: 1px solid var(--taupe);
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--clay);
+  }
+
+  .subtitle {
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* Timeline container */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* Month labels */
+  .month-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    margin-top: 56px;
+  }
+
+  .month-banner:first-of-type { margin-top: 0; }
+
+  .month-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--clay);
+    white-space: nowrap;
+  }
+
+  .month-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--sand), transparent);
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 20px;
+    bottom: 20px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--taupe), var(--accent));
+  }
+
+  /* Step card */
+  .step {
+    display: flex;
+    gap: 0;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .step-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 56px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--cream);
+    margin-top: 20px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .step:hover .step-dot,
+  .step.open .step-dot {
+    background: var(--accent);
+    transform: scale(1.3);
+    box-shadow: 0 0 0 5px var(--accent-light);
+  }
+
+  .step-body {
+    flex: 1;
+    margin-bottom: 8px;
+  }
+
+  .step-header {
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-radius: 2px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+  }
+
+  .step:hover .step-header,
+  .step.open .step-header {
+    border-color: var(--accent);
+    background: #FDF9F4;
+  }
+
+  .step-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--taupe);
+    letter-spacing: 0.2em;
+    min-width: 20px;
+  }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--dark);
+    text-transform: uppercase;
+  }
+
+  .step-duration {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    font-weight: 400;
+    background: rgba(168,149,106,0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+
+  .step-arrow {
+    width: 20px;
+    height: 20px;
+    color: var(--taupe);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .step.open .step-arrow { transform: rotate(180deg); }
+
+  /* Detail panel */
+  .step-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .step.open .step-detail { max-height: 600px; }
+
+  .step-detail-inner {
+    background: #FFFCF8;
+    border: 1px solid var(--sand);
+    border-top: none;
+    padding: 24px 28px 28px;
+    margin-bottom: 4px;
+  }
+
+  .detail-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-items li {
+    font-size: 15px;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.65;
+  }
+
+  .detail-items li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  .detail-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(168,149,106,0.1);
+    border-left: 2px solid var(--accent);
+    font-size: 14px;
+    color: #6B5040;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+
+
+  /* Week overview */
+  .week-overview {
+    position: relative;
+    margin-top: 40px;
+    margin-bottom: 8px;
+    padding-left: 56px;
+  }
+
+  .week-spine {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--taupe));
+  }
+
+  .week-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 18px 0;
+  }
+
+  .week-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--clay);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    min-width: 72px;
+    padding-top: 2px;
+    position: relative;
+  }
+
+  .week-label::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: var(--cream);
+  }
+
+  .week-divider {
+    position: absolute;
+    top: 0;
+    left: -28px;
+    right: 0;
+    height: 1px;
+    background: var(--sand);
+  }
+
+  .week-row:first-child .week-divider { display: none; }
+
+  .week-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .wtag {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--muted);
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .highlight-tag {
+    color: var(--accent);
+    border-color: var(--accent-light);
+    background: rgba(168,149,106,0.08);
+    font-weight: 400;
+  }
+
+  
+  footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    border-top: 1px solid var(--sand);
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--clay);
+    margin-bottom: 12px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--taupe);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Separator */
+  .ornament {
+    text-align: center;
+    color: var(--taupe);
+    font-size: 18px;
+    letter-spacing: 0.5em;
+    margin: 8px 0;
+    opacity: 0.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 30px; }
+    .container { padding: 40px 16px 60px; }
+    .timeline::before { left: 20px; }
+    .step-connector { width: 40px; }
+    .bar-grid { grid-template-columns: 100px 1fr 60px; }
+    .step-title { font-size: 12px; }
+  }
+
+  /* Fade in */
+  .step {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step:nth-child(1) { animation-delay: 0.05s; }
+  .step:nth-child(2) { animation-delay: 0.1s; }
+  .step:nth-child(3) { animation-delay: 0.15s; }
+  .step:nth-child(4) { animation-delay: 0.2s; }
+  .step:nth-child(5) { animation-delay: 0.25s; }
+  .step:nth-child(6) { animation-delay: 0.3s; }
+  .step:nth-child(7) { animation-delay: 0.35s; }
+  .step:nth-child(8) { animation-delay: 0.4s; }
+  .step:nth-child(9) { animation-delay: 0.45s; }
+  .step:nth-child(10) { animation-delay: 0.5s; }
+  .step:nth-child(11) { animation-delay: 0.55s; }
+  .step:nth-child(12) { animation-delay: 0.6s; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="package-label">Пакет 2</p>
+  <h1>Наш путь<br>к <em>результату</em></h1>
+  <p class="subtitle">Дорожная карта сотрудничества — месяц 1 & 2</p>
+</header>
+
+<div class="container">
+
+  <!-- MONTH 1 -->
+  <div class="month-banner">
+    <span class="month-label">Месяц первый</span>
+    <div class="month-line"></div>
+  </div>
+
+  <div class="timeline" id="timeline1">
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">01</span>
+            <span class="step-title">Бриф-встреча</span>
+            <span class="step-duration">1 час</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Детальный опрос по бренду и целям сотрудничества</li>
+              <li>Обсуждение целей, ожиданий и метрик успеха</li>
+              <li>Выяснение пожеланий по визуальному стилю и контент-рубрикам</li>
+              <li>Определение приоритетных товаров и новинок на старте</li>
+              <li>Введение ассистентки в процессы как связующего звена</li>
+            </ul>
+            <div class="detail-note">📍 Формат: Zoom / Google Meet — заранее готовим структурированный бриф-опросник</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">02</span>
+            <span class="step-title">Создание маркетинговой стратегии</span>
+            <span class="step-duration">1 неделя</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Аудит текущего Instagram / Facebook: оформление, контент, что работает</li>
+              <li>Анализ целевой аудитории на рынках Лихтенштейн / Швейцария / Франция / Германия</li>
+              <li>Анализ конкурентов и сильных референсов в нише premium home decor</li>
+              <li>Формирование позиционирования и Tone of Voice в стиле "quiet luxury"</li>
+              <li>Прописание контент-рубрик и их процентного соотношения</li>
+              <li>Определение платформ продвижения (Instagram, Pinterest, TikTok)</li>
+              <li>Roadmap внедрения стратегии на 6 месяцев (понедельно)</li>
+            </ul>
+            <div class="detail-note">💡 Стратегия — фундамент. Контент не создаётся «вслепую»: сначала согласуем направление, рубрики и визуальный подход.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">03</span>
+            <span class="step-title">Презентация и утверждение стратегии</span>
+            <span class="step-duration">2 часа</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Презентация полной стратегии: позиционирование, рубрики, платформы</li>
+              <li>Показываем визуальные референсы и примеры контент-рубрик</li>
+              <li>Совместное обсуждение и корректировки</li>
+              <li>Утверждение финального направления и старт следующих этапов</li>
+            </ul>
+            <div class="detail-note">✅ После этого звонка у вас будет чёткое понимание того, как будет выглядеть аккаунт и что мы будем публиковать.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">04</span>
+            <span class="step-title">Техническая подготовка</span>
+            <span class="step-duration">2–3 дня</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Очистка ботов и неактивных подписчиков</li>
+              <li>Создание и настройка TikTok и Pinterest</li>
+              <li>Получение и настройка доступов к всем соцсетям</li>
+              <li>Аудит текущей статистики — фиксация исходных показателей</li>
+              <li>Проверка и настройка Hootsuite или рекомендация лучшей альтернативы для автопостинга</li>
+            </ul>
+            <div class="detail-note">📊 Фиксируем точку старта: охваты, ER, подписчики — чтобы измерить рост.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">05</span>
+            <span class="step-title">Упаковка аккаунта</span>
+            <span class="step-duration">3–4 дня</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Оформление профиля: имя, шапка, ссылки, актуальные контакты</li>
+              <li>Разработка уникальной визуальной стилистики в стиле quiet luxury aesthetic</li>
+              <li>Варианты логотипа и фирменных элементов для сети</li>
+              <li>Дизайн 5 обложек хайлайтс</li>
+              <li>Закреплённые посты: отражают бренд и помогают первому впечатлению</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">06</span>
+            <span class="step-title">Созвон по контенту + организация съёмки</span>
+            <span class="step-duration">1 час</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Определение ходовых и сезонных товаров для первого месяца</li>
+              <li>Согласование дат и формата съёмки с фотографом из Базеля</li>
+              <li>Передача чёткого ТЗ фотографу: сцены, товары, настроение, композиции</li>
+              <li>Определение дополнительных источников контента: склад, ассистентка, поставщики</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">07</span>
+            <span class="step-title">Создание контент-плана и обработка материала</span>
+            <span class="step-duration">2 недели</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Обработка сырого контента от фотографа</li>
+              <li>Монтаж Reels и видео</li>
+              <li>Создание дизайнов постов и каруселей</li>
+              <li>Написание текстов и подписей под публикации</li>
+              <li>9 публикаций на месяц: 5 дизайн-постов/каруселей + 4 Reels/видео</li>
+              <li>При необходимости: AI-видео в эстетике бренда</li>
+              <li>Кросс-постинг: один контент → Instagram, TikTok, Pinterest</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">08</span>
+            <span class="step-title">Загрузка и утверждение контента</span>
+            <span class="step-duration">3 дня</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Весь готовый контент загружается в контент-календарь / автопостинг</li>
+              <li>Вы получаете доступ к просмотру и можете давать правки</li>
+              <li>После утверждения — контент отправляется в автопостинг на весь месяц</li>
+            </ul>
+            <div class="detail-note">🔐 Минимум вашего времени: смотрите, нажимаете «согласовать» — всё остальное мы берём на себя.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end timeline1 -->
+
+  <!-- MONTH 2 -->
+  <div class="month-banner">
+    <span class="month-label">Месяц второй</span>
+    <div class="month-line"></div>
+  </div>
+
+  <div class="timeline" id="timeline2">
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">09</span>
+            <span class="step-title">Публикация контента в течение месяца</span>
+            <span class="step-duration">~ 4 недели</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Регулярная публикация по утверждённому контент-плану</li>
+              <li>Мониторинг реакций аудитории и вовлечённости</li>
+              <li>Оперативные корректировки при необходимости</li>
+
+            </ul>
+            <div class="detail-note">📅 Вы живёте своей жизнью — аккаунт работает по системе.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">10</span>
+            <span class="step-title">Созвон в начале месяца</span>
+            <span class="step-duration">1 час</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Определение актуальных и сезонных товаров на новый месяц</li>
+              <li>Даты поставок и новинок — что продвигаем в приоритете</li>
+              <li>Идеи для коллабораций (флористы, лайфстайл-блогеры, интерьер)</li>
+            </ul>
+            <div class="detail-note">🔄 Этот созвон — ежемесячная «настройка» процесса. Он происходит в начале каждого последующего месяца.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">11</span>
+            <span class="step-title">Создание контента месяца 2</span>
+            <span class="step-duration">2 недели</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <p style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;font-weight:400;">Прописание ТЗ фотографу</p>
+            <ul class="detail-items">
+              <li>Организация и получение сырого контента от фотографа</li>
+              <li>Обработка: монтаж, дизайн постов, написание текстов</li>
+              <li>Контент-план на месяц</li>
+              <li>Загрузка в автопостинг</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">12</span>
+            <span class="step-title">Утверждение контента</span>
+            <span class="step-duration">3 дня</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Весь готовый контент загружается в контент-календарь</li>
+              <li>Вы получаете доступ к просмотру и можете давать правки</li>
+              <li>После утверждения — контент уходит в автопостинг на весь месяц</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" onclick="toggleStep(this)">
+      <div class="step-connector"><div class="step-dot"></div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-left">
+            <span class="step-num">13</span>
+            <span class="step-title">Аналитика + презентация результатов</span>
+            <span class="step-duration">1,5 часа</span>
+          </div>
+          <svg class="step-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-inner">
+            <ul class="detail-items">
+              <li>Сравнение показателей: охваты, ER, подписчики, переходы на сайт</li>
+              <li>Анализ лучших и слабых публикаций</li>
+              <li>Выводы: что усиливаем, что меняем в подходе</li>
+              <li>Roadmap и приоритеты на следующий месяц</li>
+              <li>Ежемесячная аналитика становится постоянной частью процесса</li>
+            </ul>
+            <div class="detail-note">📊 Данные — основа решений. Не интуиция, а факты определяют стратегию следующего месяца.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end timeline2 -->
+
+
+</div><!-- end container -->
+
+
+
+<script>
+  function toggleStep(el) {
+    const isOpen = el.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.step.open').forEach(s => s.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+</script>
+</body>
+</html>
